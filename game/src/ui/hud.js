@@ -18,6 +18,8 @@ import { drawSectorChart } from './sector-chart.js';
 import { drawTitle } from './title-screen.js';
 import { drawEndScreen } from './end-screen.js';
 import { nextStep } from '../goals/objectives.js';
+import { drawCrewStrip } from './hud-crew-strip.js';
+import { drawDilemmaCard } from './dilemma-card.js';
 
 export function hudFrame(w, h) {
   const u = Math.min(w / 1024, h / 640);
@@ -39,11 +41,13 @@ export function renderHud(ctx, G, w, h, dpr, input) {
   drawRadar(ctx, G, vw, statsBottom + 8);
   drawLog(ctx, G, vh);
   drawControls(ctx, G, vw, vh);
+  if (G.mode !== 'end') drawCrewStrip(ctx, G, vw, vh);
   drawPrompts(ctx, G, vw, vh);
   drawVoice(ctx, G, vw, vh);
   drawBurnReadout(ctx, G, input.mouseX / u, input.mouseY / u, vw, vh);
   drawDiscoveryCard(ctx, G, vw, vh);
   drawUpgradeCard(ctx, G, vw, vh);
+  drawDilemmaCard(ctx, G, vw, vh);
   if (G.paused) {
     ctx.fillStyle = 'rgba(10,8,20,0.5)';
     ctx.fillRect(0, 0, vw, vh);

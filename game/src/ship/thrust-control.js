@@ -14,6 +14,7 @@ export function applyThrust(G, input, dt) {
   if (input.thrust) {
     if (ship.orbit) leaveOrbit(G);
     const used = spendFuel(G, SHIP.thrustFuelPerSec * dt);
+    G.stats.thrustFuel += used;
     if (used > 0) {
       ship.vx += Math.cos(ship.angle) * SHIP.thrust * dt;
       ship.vy += Math.sin(ship.angle) * SHIP.thrust * dt;
@@ -25,6 +26,7 @@ export function applyThrust(G, input, dt) {
     const sp = Math.hypot(ship.vx, ship.vy);
     if (sp > 1) {
       const used = spendFuel(G, SHIP.thrustFuelPerSec * 0.8 * dt);
+      G.stats.thrustFuel += used;
       if (used > 0) {
         const dv = Math.min(sp, SHIP.retro * dt);
         ship.vx -= (ship.vx / sp) * dv;

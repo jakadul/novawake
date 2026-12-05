@@ -5,6 +5,7 @@ import { SCAN } from '../config/tuning.js';
 import { kindOf } from '../world/site-kinds.js';
 import { addLog } from '../discovery/captains-log.js';
 import { toast } from '../discovery/feedback.js';
+import { scanReachFactor } from '../crew/crew-traits.js';
 
 export function triggerScan(G) {
   const scan = G.scan;
@@ -14,7 +15,7 @@ export function triggerScan(G) {
   scan.x = G.ship.x;
   scan.y = G.ship.y;
   scan.cool = SCAN.cooldown;
-  scan.range = G.ship.scanRange;
+  scan.range = G.ship.scanRange * scanReachFactor(G);
   scan.found = 0;
   scan.heard = new Set();
   G.stats.scans += 1;
@@ -36,6 +37,7 @@ export function updateScan(G, dt) {
       s.signal = true;
       const fresh = !s.revealed;
       s.revealed = true;
+      if (fresh) s.revealedAt = G.t;
       scan.found += 1;
       if (!s.charted) addLog(G, 'contact', `Contact: ${s.name}, ${kindOf(s).label.toLowerCase()} — ${kindOf(s).scanHint}.`);
       if (fresh) G.stats.contacts += 1;

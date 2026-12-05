@@ -20,10 +20,13 @@ import { updateHints } from '../ui/tutorial-hints.js';
 import { screenToWorld } from '../render/camera.js';
 import { addLog } from '../discovery/captains-log.js';
 import { wrapAngle } from '../core/vec.js';
+import { updateDilemmas } from '../dilemmas/dilemma-trigger.js';
+import { hullMendPerSecond } from '../crew/crew-traits.js';
+import { repairHull } from '../ship/hull-integrity.js';
 
 export function stepGame(G, input, cam, dt) {
   if (G.mode !== 'play' && G.mode !== 'chart') return;
-  if (G.paused || (G.pendingUpgrade && !G.card)) return;
+  if (G.paused || (G.pendingUpgrade && !G.card) || G.dilemma) return;
   G.t += dt;
   moveSites(G.sites, G.t);
   steer(G, input, cam, dt);
@@ -52,6 +55,9 @@ export function stepGame(G, input, cam, dt) {
     if (G.waypoint == null && G.step.target) setWaypoint(G, G.step.target);
   }
   checkEndings(G);
+  if (G.mode === 'play') updateDilemmas(G, dt);
+  const mend = hullMendPerSecond(G);
+  if (mend && G.ship.hull < G.ship.hullMax) repairHull(G, mend * dt);
   updateHints(G);
 }
 

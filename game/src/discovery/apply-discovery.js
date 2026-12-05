@@ -9,9 +9,13 @@ import { damageHull, repairHull } from '../ship/hull-integrity.js';
 import { kindOf } from '../world/site-kinds.js';
 import { offerUpgrades, PARTS_PER_UPGRADE } from '../ship/ship-upgrades.js';
 import { GATE } from '../config/tuning.js';
+import { surveyDataFactor } from '../crew/crew-traits.js';
+import { onWorldCharted } from '../crew/crew-morale.js';
+import { chronicle } from '../chronicle/run-chronicle.js';
 
 export function applyDiscovery(G, site) {
   const r = rewardFor(site, G.rng);
+  r.data = Math.round(r.data * surveyDataFactor(G));
   site.charted = true;
   site.signal = true;
   site.revealed = true;
@@ -23,6 +27,8 @@ export function applyDiscovery(G, site) {
   G.parts += r.parts;
   G.keys += r.key;
   const revealed = revealNearest(G, site, r.reveal);
+  onWorldCharted(G, site, r.key);
+  if (r.key) chronicle(G, 'key', `Key ${G.keys}: ${site.name}`);
 
   const kind = kindOf(site).label;
   addLog(G, r.key ? 'key' : 'charted', `${site.name}: ${kind.toLowerCase()}. ${r.lore}`, `+${r.data}`);
@@ -49,6 +55,6 @@ function revealNearest(G, from, count) {
   const hidden = G.sites.filter((s) => !s.revealed && !s.lost);
   hidden.sort((a, b) => Math.hypot(a.x - from.x, a.y - from.y) - Math.hypot(b.x - from.x, b.y - from.y));
   const picked = hidden.slice(0, count);
-  for (const s of picked) s.revealed = true;
+  for (const s of picked) { s.revealed = true; s.revealedAt = G.t; }
   return picked;
 }

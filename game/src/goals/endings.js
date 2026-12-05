@@ -6,6 +6,7 @@ import { say } from '../discovery/feedback.js';
 import { addLog } from '../discovery/captains-log.js';
 import { scoreRun } from './scoring.js';
 import { saveBest } from '../core/best-score.js';
+import { chronicle } from '../chronicle/run-chronicle.js';
 
 export function checkEndings(G) {
   if (G.ending) return;
@@ -31,6 +32,7 @@ export function checkEndings(G) {
 
 function finish(G, kind, title, subtitle, margin) {
   G.ending = { kind, title, subtitle, margin, at: G.t };
+  chronicle(G, kind === 'escaped' ? 'gate' : 'lost', kind === 'escaped' ? 'Through the gate' : title.toLowerCase());
   addLog(G, kind === 'escaped' ? 'key' : 'lost', kind === 'escaped' ? 'Jumped through the Far Gate. Halcyon is behind us.' : subtitle);
   G.result = scoreRun(G);
   G.best = saveBest(G.result.total);

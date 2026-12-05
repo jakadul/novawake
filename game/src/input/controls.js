@@ -11,6 +11,8 @@ import { fitUpgrade } from '../ship/ship-upgrades.js';
 import { addLog } from '../discovery/captains-log.js';
 import { toast, say } from '../discovery/feedback.js';
 import { SECTORS } from '../goals/campaign.js';
+import { resolveDilemma } from '../dilemmas/dilemma-outcomes.js';
+import { chronicle } from '../chronicle/run-chronicle.js';
 
 export function canFlyOn(G) {
   return G.ending?.kind === 'escaped' && (G.campaign?.index || 1) < SECTORS;
@@ -29,6 +31,11 @@ export function handleControls(G, input, cam, hooks) {
     if (presses.includes('KeyT')) hooks.title();
     return;
   }
+  if (G.dilemma) {
+    const pick = presses.map((c) => ({ Digit1: 0, Digit2: 1, Numpad1: 0, Numpad2: 1 })[c]).find((i) => i != null);
+    if (pick != null) resolveDilemma(G, pick);
+    return;
+  }
   if (G.pendingUpgrade && !G.card) {
     const pick = presses.map((c) => ({ Digit1: 0, Digit2: 1, Digit3: 2 })[c]).find((i) => i != null);
     if (pick != null && G.pendingUpgrade[pick]) {
@@ -36,6 +43,7 @@ export function handleControls(G, input, cam, hooks) {
       G.pendingUpgrade = null;
       addLog(G, 'upgrade', `Refit: ${u.name} — ${u.text.toLowerCase()}.`);
       toast(G, `Fitted ${u.name}`, 'REFIT', 'teal');
+      chronicle(G, 'refit', `Refit: ${u.name}`);
     }
     return;
   }

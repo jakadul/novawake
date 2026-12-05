@@ -6,6 +6,8 @@ import { frontRadiusAt, stageAt } from './nova-clock.js';
 import { addLog } from '../discovery/captains-log.js';
 import { toast, say } from '../discovery/feedback.js';
 import { damageHull } from '../ship/hull-integrity.js';
+import { onWorldLost } from '../crew/crew-morale.js';
+import { chronicle } from '../chronicle/run-chronicle.js';
 
 export function updateShockfront(G, dt) {
   const R = frontRadiusAt(G.t);
@@ -14,6 +16,7 @@ export function updateShockfront(G, dt) {
   if (stage.index !== G.nova.stage) {
     G.nova.stage = stage.index;
     G.nova.flash = 1.2;
+    chronicle(G, 'nova', stage.name);
     addLog(G, 'nova', `Halcyon enters ${stage.name.toLowerCase()} — the front speeds up.`);
     say(G, stage.index === 2 ? 'Front is at full sprint now. No more sightseeing.' : 'Halcyon just shed another layer. The wake is faster.');
   }
@@ -27,6 +30,8 @@ export function updateShockfront(G, dt) {
       if (s.revealed && !s.charted) {
         addLog(G, 'lost', `${s.name} lost to the nova, uncharted.`);
         toast(G, `${s.name} lost`, 'LOST', 'coral');
+        onWorldLost(G);
+        chronicle(G, 'lost', `${s.name} burned`, s);
       }
     }
   }

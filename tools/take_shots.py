@@ -7,7 +7,7 @@ import argparse, os, subprocess, sys, time
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SHOTS = [('1-cover.jpg', 'cover'), ('2-chart.jpg', 'chart'), ('3-discovery.jpg', 'discovery'), ('4-escape.jpg', 'end')]
+SHOTS = [('1-cover.jpg', 'cover'), ('2-chart.jpg', 'chart'), ('3-dilemma.jpg', 'dilemma'), ('4-escape.jpg', 'end')]
 
 
 def main():

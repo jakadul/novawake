@@ -3,6 +3,8 @@
 
 import { setNovaPace } from '../nova/nova-clock.js';
 import { UPGRADES } from '../ship/ship-upgrades.js';
+import { createCrew } from '../crew/crew-roster.js';
+import { makeRng } from '../core/rng.js';
 
 export const SECTORS = 5;
 export const SECTOR_NAMES = ['Halcyon Reach', 'Cinder Verge', 'Ossuary Drift', 'Lantern Deep', 'The Last Shoal'];
@@ -18,6 +20,8 @@ export function paceFor(index) {
 // Applies a campaign's state to a fresh run: the sector's nova pace and the refits carried in.
 export function enterSector(G, campaign) {
   G.campaign = campaign;
+  // The crew signs on in sector 1 and flies the whole campaign; morale carries through each gate.
+  G.crew = campaign.crew ? campaign.crew.map((c) => ({ ...c })) : createCrew(makeRng(G.seed ^ 0xc4e3));
   setNovaPace(paceFor(campaign.index));
   for (const id of campaign.upgrades) {
     const u = UPGRADES.find((x) => x.id === id);
@@ -31,6 +35,7 @@ export function nextCampaign(G) {
     index: c.index + 1,
     upgrades: G.upgrades.map((u) => u.id).filter((id) => id !== 'patch'),
     banked: c.banked + (G.result?.total || 0),
+    crew: G.crew.map((m) => ({ ...m, morale: Math.min(100, m.morale + 6) })),
   };
 }
 
