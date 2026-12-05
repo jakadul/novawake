@@ -18,6 +18,14 @@ export function drawWorld(ctx, site, t) {
     cache.set(key, img);
   }
   const s = img.scale;
+  if (!site.lost) {
+    // Atmospheric halo: a soft glow past the limb in the world's own light tone.
+    const halo = ctx.createRadialGradient(site.x, site.y, site.r * 0.95, site.x, site.y, site.r * 1.45);
+    halo.addColorStop(0, hexA(site.tone[1], 0.35));
+    halo.addColorStop(1, hexA(site.tone[1], 0));
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(site.x, site.y, site.r * 1.45, 0, Math.PI * 2); ctx.fill();
+  }
   ctx.drawImage(img.canvas, site.x - img.canvas.width / 2 / s, site.y - img.canvas.height / 2 / s, img.canvas.width / s, img.canvas.height / s);
   if (site.lost) {
     ctx.globalAlpha = 0.35 + 0.15 * Math.sin(t * 3 + site.id);
