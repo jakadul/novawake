@@ -11,7 +11,7 @@ import { routeTo } from '../navigation/route-cost.js';
 import { isKeySite, kindOf } from '../world/site-kinds.js';
 import { fmtClock, fmtDist } from '../core/vec.js';
 import { waypointTarget } from '../navigation/waypoint.js';
-import { sectorLabel } from '../goals/campaign.js';
+import { sectorLabel, SECTORS, SECTOR_NAMES, paceFor } from '../goals/campaign.js';
 
 export function chartFrame(vw, vh) {
   const x = 24, y = 24, w = vw - 48, h = vh - 48;
@@ -26,7 +26,9 @@ export function chartToScreen(f, wx, wy) {
 
 export function drawSectorChart(ctx, G, vw, vh) {
   const f = chartFrame(vw, vh);
-  panel(ctx, f.x, f.y, f.w, f.h);
+  ctx.fillStyle = 'rgba(10,8,20,0.82)';
+  ctx.fillRect(0, 0, vw, vh);
+  panel(ctx, f.x, f.y, f.w, f.h, { fill: PAPER });
   title(ctx, 'Sector chart', f.x + 18, f.y + 32, 22, INK);
   label(ctx, `${sectorLabel(G)} · ${G.sites.filter((s) => s.revealed).length} of ${G.sites.length} sites known · click a site to set the waypoint · M to close`, f.x + 180, f.y + 30, 12, '#6c6378');
 
@@ -128,6 +130,45 @@ function drawRouteTable(ctx, G, f) {
   const gr = routeTo(G, G.gate);
   const yy = y + 34 + rows.length * 34 + 8;
   chip(ctx, `FAR GATE · ${fmtDist(gr.dist)} · ${G.keys}/3 keys · falls in ${fmtClock(gr.novaIn)}`, x, yy, AMBER, 11);
+  drawLegend(ctx, x, yy + 48);
+  drawCampaign(ctx, G, x, f.y + f.h - 132);
+}
+
+const LEGEND = [
+  [TEAL, 'charted · data banked'], [AMBER, 'gate key site ✦ · uncharted'],
+  ['#8fae5f', 'uncharted world'], ['#7a2a22', 'swallowed by the nova'],
+];
+
+function drawLegend(ctx, x, y) {
+  heading(ctx, 'Key', x, y, 11);
+  LEGEND.forEach(([c, t], i) => {
+    const yy = y + 20 + i * 18;
+    ctx.fillStyle = c;
+    ctx.beginPath(); ctx.arc(x + 6, yy - 4, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = INK; ctx.lineWidth = 1; ctx.stroke();
+    label(ctx, t, x + 18, yy, 11, INK);
+  });
+  const yy = y + 20 + LEGEND.length * 18;
+  ctx.strokeStyle = '#ff9a5a'; ctx.lineWidth = 2; ctx.setLineDash([5, 4]);
+  ctx.beginPath(); ctx.moveTo(x, yy - 4); ctx.lineTo(x + 12, yy - 4); ctx.stroke();
+  ctx.setLineDash([]);
+  label(ctx, 'where the front will be in 1 and 2 min', x + 18, yy, 11, INK);
+}
+
+// The campaign strip: five sectors to the last shoal, this one lit, the cleared ones ticked.
+function drawCampaign(ctx, G, x, y) {
+  const c = G.campaign || { index: 1, banked: 0, upgrades: [] };
+  heading(ctx, 'Campaign', x, y, 11);
+  label(ctx, `banked ${c.banked.toLocaleString('en-US')}`, x + 262, y, 10.5, '#6c6378', 'right', 'bold');
+  for (let i = 0; i < SECTORS; i++) {
+    const yy = y + 20 + i * 19;
+    const done = i + 1 < c.index, here = i + 1 === c.index;
+    ctx.fillStyle = done ? TEAL : here ? CORAL : 'rgba(35,28,44,0.18)';
+    ctx.fillRect(x, yy - 11, 22, 15);
+    label(ctx, done ? '✓' : String(i + 1), x + 11, yy, 10.5, done || here ? '#fff8ec' : INK, 'center', 'bold');
+    label(ctx, SECTOR_NAMES[i], x + 30, yy, 11.5, here ? CORAL : INK, 'left', here ? 'bold' : 'normal');
+    label(ctx, done ? 'cleared' : here ? 'you are here' : `nova ×${paceFor(i + 1).toFixed(2)}`, x + 262, yy, 10.5, '#6c6378', 'right');
+  }
 }
 
 export function chartClick(G, sx, sy) {

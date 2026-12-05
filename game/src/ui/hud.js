@@ -38,7 +38,7 @@ export function renderHud(ctx, G, w, h, dpr, input) {
   const statsBottom = drawRunStats(ctx, G, vw);
   drawRadar(ctx, G, vw, statsBottom + 8);
   drawLog(ctx, G, vh);
-  drawControls(ctx, vw, vh);
+  drawControls(ctx, G, vw, vh);
   drawPrompts(ctx, G, vw, vh);
   drawVoice(ctx, G, vw, vh);
   drawBurnReadout(ctx, G, input.mouseX / u, input.mouseY / u, vw, vh);

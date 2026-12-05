@@ -22,7 +22,7 @@ the three gate keys, and jump through the Far Gate before the nova front swallow
 node serve.ts   # then open http://localhost:8080
 ```
 
-Controls: RMB plot a burn · LMB commit · W thrust · S brake · SPACE scan · E survey (hold) · M chart · P pause.
+Controls: RMB plot a burn · LMB commit · W thrust · S brake · SPACE scan · E survey (hold) · M chart · P pause · H fold the controls panel.
 `?seed=N` picks a sector. Screenshots: `python3 tools/take_shots.py`; playtest: `python3 tools/playtest.py`.
 
 ---

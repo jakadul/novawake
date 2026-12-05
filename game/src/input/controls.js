@@ -1,6 +1,7 @@
 // What each press and click means in each mode: title, flight, chart, refit, pause and the end sheet.
 
 import { drainInput } from './input-state.js';
+import { controlsOpen } from '../ui/hud-controls.js';
 import { triggerScan } from '../scan/scan-pulse.js';
 import { commitBurn } from '../navigation/burn-planner.js';
 import { chartClick } from '../ui/sector-chart.js';
@@ -42,6 +43,7 @@ export function handleControls(G, input, cam, hooks) {
     if (G.mode === 'chart') G.mode = 'play'; else G.paused = !G.paused;
   }
   if (G.paused) return;
+  if (presses.includes('KeyH')) G.showControls = !controlsOpen(G);
   if (presses.includes('KeyM') || presses.includes('Tab')) G.mode = G.mode === 'chart' ? 'play' : 'chart';
   if (G.mode === 'chart') {
     const { u } = hudFrame(cam.w, cam.h);

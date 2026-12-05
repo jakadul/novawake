@@ -6,6 +6,7 @@ import { CORAL, TEAL, INK, AMBER } from '../config/palette.js';
 import { font, SANS } from '../config/fonts.js';
 import { fmtDist, fmtClock } from '../core/vec.js';
 import { waypointTarget } from '../navigation/waypoint.js';
+import { controlsOpen } from './hud-controls.js';
 
 const ENDS = {
   orbit: (e) => [`ORBIT ✓ ${e.site.name}`, TEAL],
@@ -18,9 +19,9 @@ const ENDS = {
 export function drawBurnReadout(ctx, G, mx, my, vw, vh) {
   const plan = G.plan;
   if (!plan.active || !plan.path) return;
-  // Docked in the right column, between the sector map and the controls, so it never hides the arc.
+  // Docked in the right column above the controls (or the bottom, once they fold), so it never hides the arc.
   const w = 276, h = 132;
-  const x = vw - w - 12, y = vh - 124 - h - 8;
+  const x = vw - w - 12, y = vh - (controlsOpen(G) ? 144 : 34) - h - 8;
   panel(ctx, x, y, w, h, { accent: '#ff7a52' });
   heading(ctx, 'Burn plan', x + 14, y + 18, 11, CORAL);
   label(ctx, `Δv ${Math.round(plan.dv)}`, x + w - 12, y + 18, 13, INK, 'right', 'bold');
