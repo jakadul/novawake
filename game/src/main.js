@@ -1,0 +1,66 @@
+// Boots Novawake: canvas and resize, input, sound, a new run from the URL's seed, and the loop.
+// With ?shot=<name> it stages one of the screenshot scenes instead (see shots/shot-scenarios.js).
+
+import { createGame } from './game/create-game.js';
+import { stepGame } from './game/update-step.js';
+import { renderFrame } from './game/render-frame.js';
+import { runLoop } from './game/main-loop.js';
+import { createInput } from './input/input-state.js';
+import { handleControls } from './input/controls.js';
+import { createCamera, resizeCamera, followShip } from './render/camera.js';
+import { createSoundEffects } from './audio/sound-effects.js';
+import { stageShot } from './shots/shot-scenarios.js';
+
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const status = document.getElementById('status');
+const params = new URLSearchParams(location.search);
+const seedParam = Number(params.get('seed'));
+let seed = Number.isFinite(seedParam) && seedParam > 0 ? seedParam : 1 + Math.floor(Math.random() * 9000);
+
+const input = createInput(canvas);
+const audio = createSoundEffects();
+const cam = createCamera(0, 0);
+let dpr = 1;
+let G = newRun(seed, 'title');
+
+function newRun(s, mode) {
+  const g = createGame(s);
+  g.mode = mode;
+  g.audio = audio;
+  cam.x = g.ship.x + 300;
+  cam.y = g.ship.y;
+  return g;
+}
+
+function resize() {
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.round(innerWidth * dpr);
+  canvas.height = Math.round(innerHeight * dpr);
+  resizeCamera(cam, innerWidth, innerHeight);
+}
+addEventListener('resize', resize);
+resize();
+
+const hooks = {
+  start: () => { G.mode = 'play'; status.textContent = 'Launched. Halcyon is going nova.'; },
+  restart: (s) => { seed = s; G = newRun(s, 'play'); },
+  title: () => { G = newRun(seed, 'title'); },
+};
+
+const shot = params.get('shot');
+if (shot) {
+  G = stageShot(shot, seed, cam, input, audio);
+  renderFrame(ctx, G, cam, dpr, input);
+  window.__shotReady = true;
+} else {
+  runLoop(
+    (dt) => {
+      handleControls(G, input, cam, hooks);
+      stepGame(G, input, cam, dt);
+      followShip(cam, G.ship, dt);
+      if (G.mode === 'title') G.t += dt;
+    },
+    () => renderFrame(ctx, G, cam, dpr, input),
+  );
+}
