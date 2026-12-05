@@ -10,6 +10,7 @@ import { handleControls } from './input/controls.js';
 import { createCamera, resizeCamera, followShip } from './render/camera.js';
 import { createSoundEffects } from './audio/sound-effects.js';
 import { stageShot } from './shots/shot-scenarios.js';
+import { nextCampaign } from './goals/campaign.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
@@ -24,8 +25,8 @@ const cam = createCamera(0, 0);
 let dpr = 1;
 let G = newRun(seed, 'title');
 
-function newRun(s, mode) {
-  const g = createGame(s);
+function newRun(s, mode, campaign) {
+  const g = createGame(s, campaign);
   g.mode = mode;
   g.audio = audio;
   cam.x = g.ship.x + 300;
@@ -45,6 +46,7 @@ resize();
 const hooks = {
   start: () => { G.mode = 'play'; status.textContent = 'Launched. Halcyon is going nova.'; },
   restart: (s) => { seed = s; G = newRun(s, 'play'); },
+  nextSector: () => { const c = nextCampaign(G); seed += 1; G = newRun(seed, 'play', c); },
   title: () => { G = newRun(seed, 'title'); },
 };
 

@@ -19,7 +19,8 @@ import { STAR } from '../config/tuning.js';
 import { isKeySite } from '../world/site-kinds.js';
 
 export function stageShot(name, seed, cam, input, audio) {
-  const G = createGame(seed);
+  // Scenes are set in the campaign's second sector: one gate already behind the Moth, one refit kept.
+  const G = createGame(seed, { index: 2, upgrades: ['ear'], banked: 4120 });
   G.mode = 'play';
   G.shotMode = true;
   G.audio = null;

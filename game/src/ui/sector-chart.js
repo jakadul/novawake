@@ -11,6 +11,7 @@ import { routeTo } from '../navigation/route-cost.js';
 import { isKeySite, kindOf } from '../world/site-kinds.js';
 import { fmtClock, fmtDist } from '../core/vec.js';
 import { waypointTarget } from '../navigation/waypoint.js';
+import { sectorLabel } from '../goals/campaign.js';
 
 export function chartFrame(vw, vh) {
   const x = 24, y = 24, w = vw - 48, h = vh - 48;
@@ -27,7 +28,7 @@ export function drawSectorChart(ctx, G, vw, vh) {
   const f = chartFrame(vw, vh);
   panel(ctx, f.x, f.y, f.w, f.h);
   title(ctx, 'Sector chart', f.x + 18, f.y + 32, 22, INK);
-  label(ctx, `sector ${G.seed} · ${G.sites.filter((s) => s.revealed).length} of ${G.sites.length} sites known · click a site to set the waypoint · M to close`, f.x + 180, f.y + 30, 12, '#6c6378');
+  label(ctx, `${sectorLabel(G)} · ${G.sites.filter((s) => s.revealed).length} of ${G.sites.length} sites known · click a site to set the waypoint · M to close`, f.x + 180, f.y + 30, 12, '#6c6378');
 
   ctx.save();
   ctx.beginPath(); ctx.rect(f.mx, f.my, f.mw, f.mh); ctx.clip();

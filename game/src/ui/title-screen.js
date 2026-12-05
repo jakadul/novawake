@@ -16,6 +16,7 @@ export function drawTitle(ctx, G, vw, vh) {
   label(ctx, TWIST_SUB, vw / 2, y + 152, 11.5, INK, 'center');
   label(ctx, 'Halcyon is going nova. Scan, orbit and survey its worlds, recover 3 gate keys,', vw / 2, y + 180, 12, INK, 'center');
   label(ctx, 'and jump through the Far Gate before the front rolls over it.', vw / 2, y + 196, 12, INK, 'center');
+  label(ctx, '5 sectors · 18 sites each · 10 kinds of site · 5 refits · 3 nova stages', vw / 2, y + 214, 11.5, TEAL, 'center', 'bold');
   heading(ctx, 'Controls', x + 28, y + 228);
   const keys = [['RMB', 'plot'], ['LMB', 'burn'], ['W', 'thrust'], ['SPACE', 'scan'], ['E', 'survey'], ['M', 'chart']];
   let kx = x + 28;

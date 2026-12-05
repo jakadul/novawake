@@ -6,12 +6,13 @@ import { GATE } from '../config/tuning.js';
 import { fmtInt } from '../core/vec.js';
 import { PARTS_PER_UPGRADE } from '../ship/ship-upgrades.js';
 import { font, SANS } from '../config/fonts.js';
+import { SECTORS } from '../goals/campaign.js';
 
 export function drawVitals(ctx, G, x = 12, y = 12) {
   const s = G.ship;
   panel(ctx, x, y, 232, 150);
   title(ctx, 'NOVAWAKE', x + 12, y + 24, 16);
-  label(ctx, `sector ${G.seed}`, x + 220, y + 22, 10, '#6c6378', 'right');
+  label(ctx, `sector ${G.campaign?.index || 1} of ${SECTORS}`, x + 220, y + 22, 10.5, '#6c6378', 'right', 'bold');
   const row = (name, val, max, color, yy, low) => {
     heading(ctx, name, x + 12, yy, 11, low ? CORAL : '#6c6378');
     label(ctx, `${Math.round(val)} / ${Math.round(max)}`, x + 220, yy, 12, low ? CORAL : INK, 'right', 'bold');

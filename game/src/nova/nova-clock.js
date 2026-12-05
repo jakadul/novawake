@@ -3,6 +3,11 @@
 
 import { NOVA, STAR } from '../config/tuning.js';
 
+// Deeper sectors of the campaign burn faster: the front's speed is multiplied by this pace.
+let pace = 1;
+export function setNovaPace(k) { pace = k; }
+export function novaPace() { return pace; }
+
 export function frontRadiusAt(t) {
   let r = NOVA.startRadius;
   const st = NOVA.stages;
@@ -10,7 +15,7 @@ export function frontRadiusAt(t) {
     const start = st[i].at;
     const end = i + 1 < st.length ? st[i + 1].at : Infinity;
     if (t <= start) break;
-    r += (Math.min(t, end) - start) * st[i].speed;
+    r += (Math.min(t, end) - start) * st[i].speed * pace;
   }
   return r;
 }

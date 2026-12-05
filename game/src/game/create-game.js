@@ -10,8 +10,9 @@ import { NOVA } from '../config/tuning.js';
 import { nearestSite } from '../world/site-queries.js';
 import { setWaypoint } from '../navigation/waypoint.js';
 import { loadBest } from '../core/best-score.js';
+import { newCampaign, enterSector, sectorLabel } from '../goals/campaign.js';
 
-export function createGame(seed) {
+export function createGame(seed, campaign = newCampaign()) {
   const sector = generateSector(seed);
   const G = {
     seed,
@@ -41,6 +42,9 @@ export function createGame(seed) {
   };
   const first = nearestSite(G.sites, G.ship.x, G.ship.y, (s) => s.revealed && s.mu > 0);
   if (first) setWaypoint(G, first.site);
-  addLog(G, 'nova', 'Left Halcyon Station. The star has hours, not days. Three keys open the Far Gate.');
+  enterSector(G, campaign);
+  addLog(G, 'nova', campaign.index === 1
+    ? 'Left Halcyon Station. The star has hours, not days. Three keys open the Far Gate.'
+    : `Through the gate into ${sectorLabel(G)}. This star is dying faster.`);
   return G;
 }

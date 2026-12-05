@@ -9,6 +9,11 @@ import { setWaypoint } from '../navigation/waypoint.js';
 import { fitUpgrade } from '../ship/ship-upgrades.js';
 import { addLog } from '../discovery/captains-log.js';
 import { toast, say } from '../discovery/feedback.js';
+import { SECTORS } from '../goals/campaign.js';
+
+export function canFlyOn(G) {
+  return G.ending?.kind === 'escaped' && (G.campaign?.index || 1) < SECTORS;
+}
 
 export function handleControls(G, input, cam, hooks) {
   const { presses, clicks } = drainInput(input);
@@ -18,6 +23,7 @@ export function handleControls(G, input, cam, hooks) {
     return;
   }
   if (G.mode === 'end') {
+    if (presses.includes('KeyN') && canFlyOn(G)) hooks.nextSector();
     if (presses.includes('KeyR')) hooks.restart(G.seed + 1);
     if (presses.includes('KeyT')) hooks.title();
     return;
