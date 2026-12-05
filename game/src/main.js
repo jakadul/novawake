@@ -54,6 +54,9 @@ if (shot) {
   renderFrame(ctx, G, cam, dpr, input);
   window.__shotReady = true;
 } else {
+  // Exposed for the playtest script (tools/playtest.py) and for curious players in the console.
+  Object.defineProperty(window, '__game', { get: () => G });
+  window.__cam = cam;
   runLoop(
     (dt) => {
       handleControls(G, input, cam, hooks);

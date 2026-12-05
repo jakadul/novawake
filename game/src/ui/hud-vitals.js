@@ -11,7 +11,7 @@ export function drawVitals(ctx, G, x = 12, y = 12) {
   const s = G.ship;
   panel(ctx, x, y, 232, 150);
   title(ctx, 'NOVAWAKE', x + 12, y + 24, 16);
-  label(ctx, `the Moth · sector ${G.seed}`, x + 220, y + 22, 10, '#6c6378', 'right');
+  label(ctx, `sector ${G.seed}`, x + 220, y + 22, 10, '#6c6378', 'right');
   const row = (name, val, max, color, yy, low) => {
     heading(ctx, name, x + 12, yy, 11, low ? CORAL : '#6c6378');
     label(ctx, `${Math.round(val)} / ${Math.round(max)}`, x + 220, yy, 12, low ? CORAL : INK, 'right', 'bold');

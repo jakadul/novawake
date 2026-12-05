@@ -29,7 +29,8 @@ export const SHIP = {
 
 export const GRAVITY = { surfaceG: 58, softening: 40, reach: 3200 };
 
-export const ORBIT = { captureFactor: 2.6, captureSpeed: 135, minFactor: 1.6, maxFactor: 2.4 };
+// Capture is forgiving on purpose: arrive within ~3 radii at a sane speed and the Moth settles in.
+export const ORBIT = { captureFactor: 3.0, captureSpeed: 210, minFactor: 1.6, maxFactor: 2.6 };
 
 export const SCAN = { range: 2700, speed: 1900, cooldown: 3.2, labelSeconds: 7 };
 

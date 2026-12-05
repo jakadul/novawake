@@ -1,14 +1,12 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Novawake hand-in (Node 22, standard library only). The game is game/: a space exploration game in
+// plain ES modules on a 2D canvas, one job per file under game/src (world, ship, navigation, nova,
+// scan, discovery, goals, render, ui), no library and no network request. You fly the Moth through
+// a dying star's sector: plot gravity-bent burns before you commit them, scan and survey worlds,
+// recover three gate keys and escape through the Far Gate before the nova front rolls over it.
+// This program copies game/ and the four screenshots (rendered by tools/take_shots.py from the
+// game's own ?shot= scenes) to /output and writes /output/dossier.json with the vendored library.
 //
-// Serve it locally with `node serve.ts`, then open http://localhost:8080.
+// Play it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
