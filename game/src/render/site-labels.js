@@ -5,6 +5,8 @@ import { font, SANS, SERIF } from '../config/fonts.js';
 import { TEAL, CORAL, AMBER, PAPER } from '../config/palette.js';
 import { isKeySite } from '../world/site-kinds.js';
 import { onScreen } from './camera.js';
+import { secondsUntilFront } from '../nova/nova-clock.js';
+import { fmtClock } from '../core/vec.js';
 
 export function drawSiteLabels(ctx, G, cam) {
   const z = 1 / cam.zoom;
@@ -21,7 +23,10 @@ export function drawSiteLabels(ctx, G, cam) {
     ctx.font = font(16 * z, SERIF, 'bold');
     ctx.fillStyle = s.lost ? '#ff9a6a' : PAPER;
     ctx.fillText(s.name, s.x, y);
-    const chip = s.lost ? ['LOST', CORAL] : s.charted ? ['CHARTED ✓', TEAL] : isKeySite(s) ? ['GATE KEY', AMBER] : null;
+    // A world the front will reach soon wears its countdown: chart it now or lose it.
+    const doom = !s.lost && !s.charted ? secondsUntilFront(s.x, s.y, G.t) : Infinity;
+    const chip = s.lost ? ['LOST', CORAL] : s.charted ? ['CHARTED ✓', TEAL]
+      : doom < 45 ? [`FRONT IN ${fmtClock(doom)}`, CORAL] : isKeySite(s) ? ['GATE KEY', AMBER] : null;
     if (chip) {
       ctx.font = font(12 * z, SANS, 'bold');
       const w = ctx.measureText(chip[0]).width + 12 * z;

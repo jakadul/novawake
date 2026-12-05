@@ -66,7 +66,13 @@ function endStamp(ctx, path, cam, color, bold) {
   const s = 1 / cam.zoom;
   ctx.font = font((bold ? 15 : 12) * s, SANS, 'bold');
   const w = ctx.measureText(text).width + 16 * s;
-  const x = e.x + 18 * s, y = e.y - 30 * s;
+  // Set the stamp on the far side of the arc's end from the world it ends at, clear of its name plate.
+  let x = e.x + 18 * s, y = e.y - 30 * s;
+  if (e.site) {
+    const dx = e.x - e.site.x, dy = e.y - e.site.y, d = Math.hypot(dx, dy) || 1;
+    x = dx >= 0 ? e.x + 16 * s : e.x - w - 16 * s;
+    y = dx >= 0 ? e.y + (dy / d) * 26 * s - 12 * s : e.y - 46 * s;
+  }
   ctx.fillStyle = bold ? tone : 'rgba(35,28,44,0.75)';
   ctx.globalAlpha = bold ? 0.95 : 0.8;
   ctx.fillRect(x, y, w, 24 * s);

@@ -117,10 +117,7 @@ const SCENES = {
     const gas = giants[1] || giants[0];
     const sx = gas.x0 - gas.r - 900, sy = gas.y0 + 260;
     const tCover = timeFrontAt(Math.hypot(sx - STAR.x, sy - STAR.y) - 620);
-    advanceTo(G, tCover - 9);
-    placeShip(G, sx - 900, sy + 120, 150, -20);
-    scanNow(G, 1.3);
-    chartBehind(G, sx - 250, tCover * 0.1, tCover - 2.5);
+    chartBehind(G, sx - 250, tCover * 0.1, tCover - 3.5);
     advanceTo(G, tCover - 1.2);
     placeShip(G, sx, sy, 150, -45);
     G.ship.fuel = Math.min(G.ship.fuelMax, 61);
@@ -135,12 +132,12 @@ const SCENES = {
     const offX = pick ? pick.sx - ((sx - cam.x) * cam.zoom + cam.w / 2) : 120;
     const offY = pick ? pick.sy - ((sy - cam.y) * cam.zoom + cam.h / 2) : 60;
     updatePlan(G, { plotting: true, mouseX: cam.w / 2 + offX, mouseY: cam.h / 2 + offY }, cam);
-    const pts = (G.plan.path?.points || []).concat([{ x: sx, y: sy }, { x: sx - 520, y: sy }]);
+    const pts = (G.plan.path?.points || []).concat([{ x: sx, y: sy }, { x: sx - 640, y: sy }]);
     if (pick) pts.push({ x: pick.site.x + pick.site.r, y: pick.site.y - pick.site.r }, { x: pick.site.x - pick.site.r, y: pick.site.y + pick.site.r });
     const minX = Math.min(...pts.map((p) => p.x)), maxX = Math.max(...pts.map((p) => p.x));
     const minY = Math.min(...pts.map((p) => p.y)), maxY = Math.max(...pts.map((p) => p.y));
     cam.zoom = Math.min(0.62 * u, (560 * u) / (maxX - minX), (300 * u) / (maxY - minY));
-    cam.x = (minX + maxX) / 2 + (cam.w / 2 - 528 * u) / cam.zoom;
+    cam.x = (minX + maxX) / 2 + (cam.w / 2 - 545 * u) / cam.zoom;
     cam.y = (minY + maxY) / 2 + (cam.h / 2 - 318 * u) / cam.zoom;
     const shipSx = (sx - cam.x) * cam.zoom + cam.w / 2;
     const shipSy = (sy - cam.y) * cam.zoom + cam.h / 2;
