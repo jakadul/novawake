@@ -1,12 +1,18 @@
 // Boots Novawake: canvas and resize, input, sound, a new run from the URL's seed, and the loop.
 // With ?shot=<name> it stages one of the screenshot scenes instead (see shots/shot-scenarios.js).
 
-// The rules Novawake is built on, loaded first: the nova clock that eats the map, the burn planner that
-// bends every path through gravity, the crew whose nerve powers the ship, and the dilemmas that cost time.
-import './nova/nova-clock.js';
-import './nova/shockfront-effects.js';
+// The rules Novawake is built on, loaded first: flight under gravity, the burn planner, orbits, scans and
+// surveys, the nova that eats the map, the crew whose nerve powers the ship, and dilemmas that cost time.
+import './ship/drift-physics.js';
 import './navigation/burn-planner.js';
-import './crew/crew-morale.js';
+import './ship/orbit-lock.js';
+import './scan/scan-pulse.js';
+import './scan/survey-orbit.js';
+import './hazards/gas-giant-skim.js';
+import './nova/shockfront-effects.js';
+import './world/sector-generator.js';
+import './crew/crew-traits.js';
+import './dilemmas/dilemma-deck.js';
 import './dilemmas/dilemma-outcomes.js';
 import './chronicle/loss-diagnosis.js';
 import { createGame } from './game/create-game.js';
