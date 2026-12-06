@@ -18,6 +18,7 @@ import { liveEchoes } from '../scan/scan-pulse.js';
 import { waypointTarget } from '../navigation/waypoint.js';
 import { orbitedSite } from '../ship/orbit-lock.js';
 import { AMBER, TEAL } from '../config/palette.js';
+import { drawSurveyLens, lensSite } from './survey-lens.js';
 
 export function renderWorld(ctx, G, cam, dpr) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -30,7 +31,7 @@ export function renderWorld(ctx, G, cam, dpr) {
   for (const s of G.sites) if (onScreen(cam, s.x, s.y, s.r * 2.6 + 600)) drawSite(ctx, s, G.t);
   drawGate(ctx, G, cam);
   drawShockfront(ctx, G, cam);
-  drawOrbitAndSurvey(ctx, G, cam);
+  if (lensSite(G)) drawSurveyLens(ctx, G, cam); else drawOrbitAndSurvey(ctx, G, cam);
   drawWaypointLine(ctx, G, cam);
   drawSiteLabels(ctx, G, cam);
   drawTrail(ctx, G.ship, cam);

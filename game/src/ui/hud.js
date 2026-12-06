@@ -18,6 +18,8 @@ import { drawSectorChart } from './sector-chart.js';
 import { drawTitle } from './title-screen.js';
 import { drawEndScreen } from './end-screen.js';
 import { nextStep } from '../goals/objectives.js';
+import { drawSurveyCard } from './survey-lens-card.js';
+import { lensSite } from '../render/survey-lens.js';
 import { drawCrewStrip } from './hud-crew-strip.js';
 import { drawDilemmaCard } from './dilemma-card.js';
 
@@ -32,6 +34,15 @@ export function renderHud(ctx, G, w, h, dpr, input) {
   if (G.mode === 'title') { drawTitle(ctx, G, vw, vh); return; }
   if (G.mode === 'chart') { drawSectorChart(ctx, G, vw, vh); return; }
   const step = G.step || nextStep(G);
+  if (lensSite(G) && !G.paused && G.mode === 'play') {
+    // Survey lens: the world fills the view, so only vitals, the nova clock, the card and Wren stay up.
+    drawVitals(ctx, G);
+    drawNovaClock(ctx, G, vw);
+    drawSurveyCard(ctx, G, vw, vh);
+    drawVoice(ctx, G, vw, vh);
+    drawDiscoveryCard(ctx, G, vw, vh);
+    return;
+  }
   drawVitals(ctx, G);
   const objBottom = drawObjective(ctx, G, step);
   drawToasts(ctx, G, 12, objBottom + 10);

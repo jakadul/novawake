@@ -1,4 +1,5 @@
-// The camera follows the Moth, leads a little along its drift, and pulls back as speed builds.
+// The camera follows the Moth, leads a little along its drift, and pulls back as speed builds; while a
+// survey runs it closes in on the world below instead (the survey lens).
 
 import { clamp, lerp } from '../core/vec.js';
 
@@ -11,7 +12,14 @@ export function resizeCamera(cam, w, h) {
   cam.h = h;
 }
 
-export function followShip(cam, ship, dt, snap = false) {
+export function followShip(cam, ship, dt, snap = false, lens = null) {
+  if (lens) {
+    const k = snap ? 1 : 1 - Math.exp(-dt * 2.4);
+    cam.x = lerp(cam.x, lens.x, k);
+    cam.y = lerp(cam.y, lens.y, k);
+    cam.zoom = lerp(cam.zoom, lens.zoom, k);
+    return;
+  }
   const speed = Math.hypot(ship.vx, ship.vy);
   const base = Math.min(cam.w / 1024, cam.h / 640);
   const wantZoom = base * clamp(0.62 - speed * 0.00055, 0.38, 0.62);

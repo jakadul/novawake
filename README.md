@@ -7,7 +7,8 @@
 **Novawake — plot the arc, then burn.** Halcyon is going nova. Fly the Moth, a survey skiff, through
 the dying star's sector: hold the right mouse button to preview a burn as the exact arc gravity will
 bend it into (fuel before and after, where it ends — ORBIT, IMPACT, INTO THE FRONT — and when),
-click to commit it. Scan for contacts, settle into orbit and survey worlds for data, fuel, parts and
+click to commit it. Scan for contacts, settle into orbit and survey worlds (the survey lens closes in on
+the world and reads its surface, air and what lies below) for data, fuel, parts and
 the three gate keys, and jump through the Far Gate before the nova front swallows it.
 
 - 18 sites per sector: ocean, rocky, molten, garden and ice worlds, ringed gas giants with moons on

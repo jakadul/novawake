@@ -22,6 +22,7 @@ import { runLoop } from './game/main-loop.js';
 import { createInput } from './input/input-state.js';
 import { handleControls } from './input/controls.js';
 import { createCamera, resizeCamera, followShip } from './render/camera.js';
+import { lensSite, lensView } from './render/survey-lens.js';
 import { createSoundEffects } from './audio/sound-effects.js';
 import { stageShot } from './shots/shot-scenarios.js';
 import { nextCampaign } from './goals/campaign.js';
@@ -77,7 +78,8 @@ if (shot) {
     (dt) => {
       handleControls(G, input, cam, hooks);
       stepGame(G, input, cam, dt);
-      followShip(cam, G.ship, dt);
+      const lens = lensSite(G);
+      followShip(cam, G.ship, dt, false, lens && G.mode === 'play' ? lensView(lens, cam, G.ship.orbit?.radius) : null);
       if (G.mode === 'title') G.t += dt;
     },
     () => renderFrame(ctx, G, cam, dpr, input),

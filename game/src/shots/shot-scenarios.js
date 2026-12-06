@@ -1,4 +1,4 @@
-// Screenshot scenes (?shot=cover|chart|dilemma|end&seed=N). Each one plays a run forward with the game's
+// Screenshot scenes (?shot=cover|chart|survey|dilemma|end&seed=N). Each one plays a run forward with the game's
 // own systems — surveys, scans, the nova clock, the burn planner, the crew, dilemmas, endings — then freezes one frame.
 
 import { createGame } from '../game/create-game.js';
@@ -13,6 +13,7 @@ import { isKeySite } from '../world/site-kinds.js';
 import { DILEMMAS } from '../dilemmas/dilemma-deck.js';
 import { openDilemma } from '../dilemmas/dilemma-trigger.js';
 import { resolveDilemma } from '../dilemmas/dilemma-outcomes.js';
+import { lensView } from '../render/survey-lens.js';
 import { advanceTo, surveyAt, timeFrontAt, chartBehind, placeShip, bestPlan, surveyAtOrbit } from './shot-stagecraft.js';
 
 export function stageShot(name, seed, cam, input, audio) {
@@ -90,6 +91,29 @@ const SCENES = {
     G.drift = null;
     G.ship.flash = 0;
     updateShockfront(G, 0);
+    G.step = nextStep(G);
+  },
+
+  // The survey lens mid-survey: the world close up, the sweep, three readings in, the fourth coming.
+  survey(G, cam, input) {
+    const target = G.sites.find((s) => s.kind === 'garden') || G.sites.filter((s) => s.kind === 'ocean')[1];
+    const t = timeFrontAt(Math.hypot(target.x0 - STAR.x, target.y0 - STAR.y) - 2300);
+    chartBehind(G, target.x0 - 300, t * 0.1, t - 8, new Set([target.id]));
+    advanceTo(G, t);
+    const rad = target.r * 1.7, speed = Math.sqrt(target.mu / rad), ang = Math.PI * 0.78;
+    placeShip(G, target.x + Math.cos(ang) * rad, target.y + Math.sin(ang) * rad, Math.sin(ang) * speed, -Math.cos(ang) * speed);
+    G.ship.orbit = { siteId: target.id, radius: rad, speed, angle: ang, dir: -1 };
+    G.ship.fuel = 52;
+    G.survey.progress = 0.78;
+    G.survey.siteId = target.id;
+    Object.assign(cam, lensView(target, cam, rad));
+    input.mouseX = -999; input.mouseY = -999;
+    G.drift = null;
+    G.plan.active = false;
+    G.banner = 0;
+    G.ship.flash = 0;
+    updateShockfront(G, 0);
+    say(G, 'Forests. Real forests. Keep holding — the readings are almost in.', 9);
     G.step = nextStep(G);
   },
 

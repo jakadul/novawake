@@ -32,6 +32,6 @@ export function drawVitals(ctx, G, x = 12, y = 12) {
     ctx.font = font(22, SANS, 'bold');
     ctx.fillText(lit ? '✦' : '✧', x + 112 + k * 24, y + 138);
   }
-  label(ctx, `${G.keys}/${GATE.keysNeeded}`, x + 220, y + 136, 13, INK, 'right', 'bold');
+  label(ctx, `${Math.min(G.keys, GATE.keysNeeded)}/${GATE.keysNeeded}`, x + 220, y + 136, 13, INK, 'right', 'bold');
   label(ctx, `parts ${G.parts}/${PARTS_PER_UPGRADE}`, x + 220, y + 112, 10, '#6c6378', 'right');
 }
