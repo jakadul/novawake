@@ -19,6 +19,7 @@ import { drawTitle } from './title-screen.js';
 import { drawEndScreen } from './end-screen.js';
 import { nextStep } from '../goals/objectives.js';
 import { drawSurveyCard } from './survey-lens-card.js';
+import { drawRouteOptions } from './hud-route-options.js';
 import { lensSite } from '../render/survey-lens.js';
 import { drawCrewStrip } from './hud-crew-strip.js';
 import { drawDilemmaCard } from './dilemma-card.js';
@@ -45,7 +46,8 @@ export function renderHud(ctx, G, w, h, dpr, input) {
   }
   drawVitals(ctx, G);
   const objBottom = drawObjective(ctx, G, step);
-  drawToasts(ctx, G, 12, objBottom + 10);
+  const optBottom = drawRouteOptions(ctx, G, 12, objBottom + 8);
+  drawToasts(ctx, G, 12, optBottom + 10, Math.floor((vh - 186 - optBottom) / 26));
   drawNovaClock(ctx, G, vw);
   drawBanner(ctx, G, vw);
   const statsBottom = drawRunStats(ctx, G, vw);

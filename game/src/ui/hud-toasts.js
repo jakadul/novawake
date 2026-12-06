@@ -3,8 +3,8 @@
 import { label, roundRect, TONE } from './panel-kit.js';
 import { font, SANS } from '../config/fonts.js';
 
-export function drawToasts(ctx, G, x, y) {
-  G.toasts.forEach((t, i) => {
+export function drawToasts(ctx, G, x, y, max = 5) {
+  G.toasts.slice(0, max).forEach((t, i) => {
     const age = G.t - t.born;
     const slide = Math.min(1, age * 6);
     ctx.globalAlpha = Math.min(1, (6 - age) * 1.2);

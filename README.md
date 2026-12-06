@@ -11,6 +11,8 @@ click to commit it. Scan for contacts, settle into orbit and survey worlds (the 
 the world and reads its surface, air and what lies below) for data, fuel, parts and
 the three gate keys, and jump through the Far Gate before the nova front swallows it.
 
+- The next hop is a choice: the HUD ranks three sites by what they pay (a key, data, fuel) against
+  what the trip costs in fuel and time before the nova front reaches them.
 - 18 sites per sector: ocean, rocky, molten, garden and ice worlds, ringed gas giants with moons on
   rails, derelicts, a relay beacon, an anomaly that bends light, and a comet
 - a nova front that spreads in three stages, burns your hull and swallows uncharted worlds
